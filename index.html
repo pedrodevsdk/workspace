@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workspace</title>
+<link rel="icon" type="image/png" href="logo-cuadrado.png"><link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Reparte: móvil (pantalla estrecha o puntero táctil) o escritorio; «ws.vista» guarda la elección manual. */
+(function () {
+  var v = ''; try { v = localStorage.getItem('ws.vista') || ''; } catch (e) { }
+  if (v !== 'movil' && v !== 'escritorio') v = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1100px)').matches ? 'movil' : 'escritorio';
+  location.replace((v === 'movil' ? 'movil.html' : 'escritorio.html') + location.search + location.hash);
+})();
+</script></head><body><noscript>Esta página necesita JavaScript.</noscript></body></html>

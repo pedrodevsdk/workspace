@@ -1,0 +1,15 @@
+{
+  "name": "Workspace",
+  "short_name": "Workspace",
+  "description": "Los proyectos compartidos de tu Google Drive: chats, estado del equipo y más.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#111316",
+  "theme_color": "#111316",
+  "icons": [
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

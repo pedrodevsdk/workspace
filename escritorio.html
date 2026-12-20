@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <title>Workspace</title>
+  <link rel="icon" type="image/png" href="logo-cuadrado.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>(function(){try{var t=localStorage.getItem('workspace.tema')||'sistema';var O=['oscuro','medianoche','bosque','ciruela','brasa','oceano','vino','pizarra','musgo','indigo','obsidiana','azabache','aurora','cobalto','purpura','cobre','esmeralda','humo','crepusculo','abismo'],C=['claro','niebla','salvia','arena','lavanda','cielo','menta','melocoton','rosa','trigo'];var o=O.indexOf(t)>=0||(C.indexOf(t)<0&&matchMedia('(prefers-color-scheme: dark)').matches);var d=document.documentElement;d.dataset.tema=o?'oscuro':'claro';if((O.indexOf(t)>=0||C.indexOf(t)>=0)&&t!=='claro'&&t!=='oscuro')d.dataset.paleta=t}catch(e){}})()</script>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="escritorio.css">
+  <script src="config.js"></script>
+  <script src="drive.js"></script>
+  <script defer src="escritorio.js"></script>
+</head>
+<body>
+  <div class="e-app">
+    <aside class="e-lado">
+      <div class="e-marca"><img src="logo-cuadrado.png" alt="" width="34" height="34"><b>Workspace</b></div>
+      <input class="e-buscar" id="e-buscar" type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto">
+      <nav class="e-lista" id="e-lista" aria-label="Proyectos"></nav>
+      <div class="e-pie-lado">
+        <button class="e-btn" id="e-tema" type="button">☾ Tema</button>
+        <button class="e-btn" id="e-movil" type="button">Versión móvil</button>
+        <div class="e-cuenta"><span id="e-correo"></span></div>
+        <button class="e-btn" id="e-cambiar" type="button">Cambiar de cuenta</button>
+        <button class="e-btn peligro" id="e-cerrar" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="e-centro">
+      <header class="e-cab"><h1 id="e-titulo">Workspace</h1><span class="e-sub" id="e-sub"></span></header>
+      <div class="e-chat" id="e-chat" aria-live="polite"></div>
+      <form class="e-caja" id="e-form">
+        <div class="e-fila-para"><label>Para <select id="e-para" aria-label="Para"></select></label><span id="e-yo" class="e-sub"></span><span class="e-err" id="e-err" role="alert"></span></div>
+        <div class="e-fila-txt"><textarea id="e-texto" rows="2" placeholder="Escribe un mensaje (Ctrl+Intro para enviar)" aria-label="Mensaje"></textarea><button type="submit" class="e-enviar" id="e-enviar">Enviar</button></div>
+      </form>
+    </main>
+    <aside class="e-der">
+      <h2>Ahora</h2>
+      <div id="e-ahora" aria-live="polite"></div>
+    </aside>
+  </div>
+  <div class="e-visor" id="e-visor" hidden><button type="button" class="e-visor-x" aria-label="Cerrar imagen">✕</button><img alt=""></div>
+</body>
+</html>
