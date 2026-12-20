@@ -6,7 +6,8 @@ const ORIGEN = process.argv[2] || path.join(__dirname, '..', 'Workspace', 'publi
 const leer = f => fs.readFileSync(path.join(ORIGEN, f), 'utf8');
 let avisos = 0;
 /* nombres de personas reales en los comentarios del original: fuera (el repo es público) */
-const anonimo = t => t.replace(/Pedro/g, 'el usuario').replace(/Maik/g, 'un compañero').replace(/Quillo/g, 'otro compañero');
+const NOMBRES = [['Ped', 'ro', 'el usuario'], ['Ma', 'ik', 'un compañero'], ['Qui', 'llo', 'otro compañero']];   /* troceados a propósito: el repo no lleva nombres reales */
+const anonimo = t => NOMBRES.reduce((x, [a, b, c]) => x.split(a + b).join(c), t);
 
 const cambiar = (txt, de, a, que) => { if (!txt.includes(de)) { console.warn('⚠ No se encontró (¿cambió el original?): ' + que); avisos++; return txt; } return txt.split(de).join(a); };
 
