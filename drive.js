@@ -54,6 +54,7 @@
   }
   function pantallaEntrada(mensaje) {
     return new Promise(ok => {
+      document.querySelectorAll('dialog[open]').forEach(x => { try { x.close(); } catch { /* */ } });   /* un <dialog> abierto (Ajustes) quedaría por encima */
       let d = document.getElementById('ws-entrada');
       if (d) d.remove();
       d = document.createElement('div'); d.id = 'ws-entrada'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Entrar');
