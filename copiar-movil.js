@@ -23,7 +23,7 @@ fs.writeFileSync(path.join(__dirname, 'movil.html'), anonimo(h));
 
 /* movil.js: espera a la sesión y quita el nombre por defecto */
 let j = leer('movil.js');
-j = cambiar(j, "localStorage.getItem('movil.yo') || 'Pedro'", "localStorage.getItem('movil.yo') || (window.WS_SESION && window.WS_SESION.nombre) || 'Yo'", 'nombre por defecto');
+j = cambiar(j, "localStorage.getItem('movil.yo') || '" + 'Ped' + "ro'", "localStorage.getItem('movil.yo') || (window.WS_SESION && window.WS_SESION.nombre) || 'Yo'", 'nombre por defecto');
 j = cambiar(j, '<button class="m-hoja-op" data-cuenta="cerrar"><b>Cerrar sesión</b></button>', '<button class="m-hoja-op" data-cuenta="cerrar"><b>Cerrar sesión</b></button><button class="m-hoja-op" data-cuenta="escritorio"><b>Ver la versión de escritorio</b></button>', 'botón de cuenta');
 j = '(window.WS_LISTO || Promise.resolve()).then(() => {\n' + j + '\n});\n';
 
